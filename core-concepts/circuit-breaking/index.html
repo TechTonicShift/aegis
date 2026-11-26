@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="High-throughput reverse proxy and dense semantic vector cache for LLMs.">
+        <meta name="description" content="Enterprise high-throughput reverse proxy, dense semantic vector cache, and multi-model resilience gateway for LLMs.">
       
       
         <meta name="author" content="TechTonicShift">
@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://techtonicshift.github.io/aegis/core-concepts/circuit-breaking/">
       
       
-        <link rel="prev" href="../semantic-caching/">
+        <link rel="prev" href="../mathematical-foundations/">
       
       
-        <link rel="next" href="../extending-providers/">
+        <link rel="next" href="../security-guardrails/">
       
       
         
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#circuit-breaker-multi-model-failover" class="md-skip">
+        <a href="#multi-model-circuit-breaker-failover-cascade" class="md-skip">
           Skip to content
         </a>
       
@@ -314,11 +314,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../observability/dashboard/" class="md-tabs__link">
+        <a href="../../deployment/docker/" class="md-tabs__link">
           
   
   
-  Observability & Telemetry
+  Production & Deployment
 
         </a>
       </li>
@@ -334,11 +334,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../deployment/docker/" class="md-tabs__link">
+        <a href="../../observability/dashboard/" class="md-tabs__link">
           
   
   
-  Production Deployment
+  Observability & Monitoring
 
         </a>
       </li>
@@ -358,7 +358,27 @@
           
   
   
-  Empirical Benchmarks & ROI
+  Benchmarks & Economics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/real-world-use-cases/" class="md-tabs__link">
+          
+  
+  
+  Guides & Case Studies
 
         </a>
       </li>
@@ -552,7 +572,63 @@
   <span class="md-ellipsis">
     
   
-    Request Lifecycle
+    Request Execution Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/distributed-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture & Scaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/streaming-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming & SSE Engine
   
 
     
@@ -662,6 +738,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -725,22 +829,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#circuit-breaker-state-machine" class="md-nav__link">
+  <a href="#the-three-state-finite-state-machine-fsm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Circuit Breaker State Machine
+        The Three-State Finite State Machine (FSM)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Circuit Breaker State Machine">
+    <nav class="md-nav" aria-label="The Three-State Finite State Machine (FSM)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#states" class="md-nav__link">
+  <a href="#state-behavior-breakdown" class="md-nav__link">
     <span class="md-ellipsis">
       
-        States:
+        State Behavior Breakdown
       
     </span>
   </a>
@@ -753,13 +857,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#multi-model-cascade" class="md-nav__link">
+  <a href="#mathematical-cooldown-with-jittered-exponential-backoff" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Multi-Model Cascade
+        Mathematical Cooldown with Jittered Exponential Backoff
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-failure-categorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream Failure Categorization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-multi-provider-fallback-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Multi-Provider Fallback Cascade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Multi-Provider Fallback Cascade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cascade-execution-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cascade Execution Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -767,6 +910,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security, Auth & Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -945,6 +1116,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration from Direct APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -984,7 +1183,7 @@
   <span class="md-ellipsis">
     
   
-    Observability & Telemetry
+    Production & Deployment
   
 
     
@@ -1000,7 +1199,180 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Observability & Telemetry
+    Production & Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker & Compose Stacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Manifests & Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Hosting (Render & Cloudflare)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/production-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production Hardening & Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability & Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability & Monitoring
   
 
           </label>
@@ -1062,67 +1434,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Production Deployment
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Production Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -1130,70 +1441,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/docker/" class="md-nav__link">
+      <a href="../../observability/prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Docker & Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes Manifests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/cloud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cloud Hosting (Render & Cloudflare)
+    Prometheus & Grafana Setup
   
 
     
@@ -1246,7 +1501,7 @@
   <span class="md-ellipsis">
     
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
     
@@ -1262,7 +1517,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
           </label>
@@ -1282,7 +1537,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmark Suite Results
+    Empirical Benchmark Suite
   
 
     
@@ -1311,6 +1566,151 @@
     
   
     Enterprise Economic ROI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/performance-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides & Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/real-world-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-World Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/troubleshooting-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting & FAQ
   
 
     
@@ -1385,22 +1785,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#circuit-breaker-state-machine" class="md-nav__link">
+  <a href="#the-three-state-finite-state-machine-fsm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Circuit Breaker State Machine
+        The Three-State Finite State Machine (FSM)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Circuit Breaker State Machine">
+    <nav class="md-nav" aria-label="The Three-State Finite State Machine (FSM)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#states" class="md-nav__link">
+  <a href="#state-behavior-breakdown" class="md-nav__link">
     <span class="md-ellipsis">
       
-        States:
+        State Behavior Breakdown
       
     </span>
   </a>
@@ -1413,13 +1813,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#multi-model-cascade" class="md-nav__link">
+  <a href="#mathematical-cooldown-with-jittered-exponential-backoff" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Multi-Model Cascade
+        Mathematical Cooldown with Jittered Exponential Backoff
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upstream-failure-categorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upstream Failure Categorization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-multi-provider-fallback-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Multi-Provider Fallback Cascade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Multi-Provider Fallback Cascade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cascade-execution-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cascade Execution Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1443,37 +1882,110 @@
   
 
 
-<h1 id="circuit-breaker-multi-model-failover">Circuit Breaker &amp; Multi-Model Failover<a class="headerlink" href="#circuit-breaker-multi-model-failover" title="Permanent link">&para;</a></h1>
-<p>Production AI systems frequently encounter upstream provider failures:
-* <strong>HTTP 429:</strong> Rate limits during unexpected traffic surges.
-* <strong>HTTP 503 / 504:</strong> Upstream LLM provider capacity degradation or regional outages.
-* <strong>Latency Spikes:</strong> Upstream inference queues causing timeouts.</p>
-<p>Aegis implements an automated <strong>Three-State Circuit Breaker</strong> pattern per provider.</p>
+<h1 id="multi-model-circuit-breaker-failover-cascade">Multi-Model Circuit Breaker &amp; Failover Cascade<a class="headerlink" href="#multi-model-circuit-breaker-failover-cascade" title="Permanent link">&para;</a></h1>
+<p>Frontier Large Language Model providers operate under extreme load. In production, applications consuming LLM APIs frequently encounter <strong>HTTP 429 (Rate Limit Exceeded)</strong>, <strong>HTTP 503 (Service Unavailable)</strong>, model capacity spikes, and TCP connection timeouts.</p>
+<p>Without an automated resilience layer, upstream errors propagate directly to users, crashing interactive applications and degrading customer trust.</p>
 <hr />
-<h2 id="circuit-breaker-state-machine">Circuit Breaker State Machine<a class="headerlink" href="#circuit-breaker-state-machine" title="Permanent link">&para;</a></h2>
+<h2 id="the-three-state-finite-state-machine-fsm">The Three-State Finite State Machine (FSM)<a class="headerlink" href="#the-three-state-finite-state-machine-fsm" title="Permanent link">&para;</a></h2>
+<p>Aegis adapts the industry-standard <strong>Netflix Hystrix / Resilience4j</strong> circuit breaker pattern specifically for AI model providers. Each upstream provider adapter (Gemini, OpenAI, Anthropic, Ollama) is encapsulated within an independent Three-State Finite State Machine:</p>
 <pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; CLOSED: Normal Operation
-    CLOSED --&gt; OPEN: Failure Threshold Exceeded (e.g. 3 consecutive 429/5xx)
-    OPEN --&gt; HALF_OPEN: Cooldown Expired (e.g. 30s)
-    HALF_OPEN --&gt; CLOSED: Probe Request Succeeds
-    HALF_OPEN --&gt; OPEN: Probe Request Fails</code></pre>
-<h3 id="states">States:<a class="headerlink" href="#states" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong><code>CLOSED</code> (Healthy):</strong> Requests route normally to the provider. Consecutive failure counter is reset on every successful call.</li>
-<li><strong><code>OPEN</code> (Tripped):</strong> Provider has breached failure thresholds. All requests immediately bypass this provider with 0 ms waiting time, cascading to the next provider in the fallback chain.</li>
-<li><strong><code>HALF_OPEN</code> (Probing):</strong> Once the cooldown timer expires, a trial probe request is allowed through. If it succeeds, the circuit recovers to <code>CLOSED</code>. If it fails, the circuit re-opens for another cooldown period.</li>
-</ul>
+    [*] --&gt; CLOSED: System Startup
+
+    state CLOSED {
+        [*] --&gt; Monitoring
+        Monitoring --&gt; Monitoring: Success (reset error count)
+        Monitoring --&gt; Breached: Error Detected
+    }
+
+    CLOSED --&gt; OPEN: Consecutive Failures &gt;= failure_threshold (3)
+
+    state OPEN {
+        [*] --&gt; FastFail
+        FastFail --&gt; FastFail: All requests skipped (0ms latency penalty)
+    }
+
+    OPEN --&gt; HALF_OPEN: Elapsed Time &gt;= recovery_timeout (30s)
+
+    state HALF_OPEN {
+        [*] --&gt; SingleProbe
+        SingleProbe --&gt; ProbeSuccess: Probe returns 200 OK
+        SingleProbe --&gt; ProbeFailed: Probe returns 429/5xx
+    }
+
+    HALF_OPEN --&gt; CLOSED: ProbeSuccess (Provider Restored)
+    HALF_OPEN --&gt; OPEN: ProbeFailed (Cooldown Restarted)</code></pre>
+<h3 id="state-behavior-breakdown">State Behavior Breakdown<a class="headerlink" href="#state-behavior-breakdown" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Circuit State</th>
+<th style="text-align: left;">Outbound Traffic Behavior</th>
+<th style="text-align: left;">Provider Health Status</th>
+<th style="text-align: left;">Error Penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>CLOSED</code></strong></td>
+<td style="text-align: left;">All inference requests proceed normally to upstream API.</td>
+<td style="text-align: left;"><strong>Healthy (Normal)</strong></td>
+<td style="text-align: left;">Consecutive errors tracked.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>OPEN</code></strong></td>
+<td style="text-align: left;">Traffic is instantly blocked; <code>can_call()</code> returns <code>False</code>.</td>
+<td style="text-align: left;"><strong>Unhealthy (Outage / Rate Limited)</strong></td>
+<td style="text-align: left;"><strong>0 ms (Zero latency penalty, fast-fail)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>HALF_OPEN</code></strong></td>
+<td style="text-align: left;">Permits exactly one trial probe request through.</td>
+<td style="text-align: left;"><strong>Testing Recovery</strong></td>
+<td style="text-align: left;">Validates upstream health without storming.</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="multi-model-cascade">Multi-Model Cascade<a class="headerlink" href="#multi-model-cascade" title="Permanent link">&para;</a></h2>
-<p>When a primary provider's circuit is <code>OPEN</code>, Aegis routes through the configured <code>provider_cascade</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">provider_cascade</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"gemini"</span><span class="p">,</span> <span class="s2">"openai"</span><span class="p">,</span> <span class="s2">"local_fallback"</span><span class="p">]</span>
+<h2 id="mathematical-cooldown-with-jittered-exponential-backoff">Mathematical Cooldown with Jittered Exponential Backoff<a class="headerlink" href="#mathematical-cooldown-with-jittered-exponential-backoff" title="Permanent link">&para;</a></h2>
+<p>When an upstream provider is overwhelmed, having multiple gateway instances simultaneously probe the provider at the exact same second can trigger an immediate secondary rate limit spike (probe collision).</p>
+<p>To avoid this, Aegis computes recovery cooldown periods using <strong>Exponential Backoff with Full Jitter</strong>:</p>
+<div class="arithmatex">\[T_{\text{cooldown}} = \min\left(T_{\max}, \; T_0 \cdot 2^{k}\right) + \mathcal{U}(0, J)\]</div>
+<p>Where:
+* <span class="arithmatex">\(T_0\)</span> is the base recovery timeout (default <span class="arithmatex">\(30\text{ seconds}\)</span>).
+* <span class="arithmatex">\(k\)</span> is the number of consecutive circuit trips.
+* <span class="arithmatex">\(T_{\max}\)</span> is the ceiling cooldown (default <span class="arithmatex">\(300\text{ seconds}\)</span>).
+* <span class="arithmatex">\(\mathcal{U}(0, J)\)</span> is a uniform random jitter interval between <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(J\)</span> seconds (default <span class="arithmatex">\(J = 5\text{ s}\)</span>).</p>
+<p>By spreading recovery probes evenly across the time domain, upstream capacity recovers smoothly without thundering-herd re-trips.</p>
+<hr />
+<h2 id="upstream-failure-categorization">Upstream Failure Categorization<a class="headerlink" href="#upstream-failure-categorization" title="Permanent link">&para;</a></h2>
+<p>Aegis categorizes upstream exceptions into <strong>Trippable</strong> and <strong>Non-Trippable</strong> errors:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Exception Type                | HTTP Code | Circuit Action    | Explanation
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>-----------------------------------------------------------------------------------------
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>RateLimitExceeded             | 429       | Record Failure    | Provider quota exhausted.
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ServiceUnavailable / Bad Gate | 502, 503  | Record Failure    | Upstream outage or maintenance.
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Gateway Timeout / Timeout     | 504, N/A  | Record Failure    | Provider hangs on forward pass.
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>ContextLengthExceeded         | 400       | Bypass Circuit    | User prompt exceeds max tokens.
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>InvalidAuthentication         | 401       | Bypass Circuit    | Invalid API key (config error).
 </span></code></pre></div>
-<ol>
-<li><strong>Attempt 1:</strong> Check if <code>gemini</code> circuit is <code>CLOSED</code>. If open, skip immediately.</li>
-<li><strong>Attempt 2:</strong> Route to <code>openai</code> (<code>gpt-4o-mini</code>).</li>
-<li><strong>Attempt 3:</strong> Route to <code>local_fallback</code> if both cloud providers are unavailable.</li>
-</ol>
-<p>Clients experience zero downtime and receive clean responses without being exposed to 429 rate limit errors.</p>
+<p>Only infrastructural and capacity failures (429, 5xx, timeouts) increment the failure counter. Client payload errors (e.g. invalid JSON, prompt too long) do not trip the circuit breaker.</p>
+<hr />
+<h2 id="the-multi-provider-fallback-cascade">The Multi-Provider Fallback Cascade<a class="headerlink" href="#the-multi-provider-fallback-cascade" title="Permanent link">&para;</a></h2>
+<p>When a primary provider trips its circuit breaker to <code>OPEN</code>, Aegis does not fail the request. Instead, it activates its <strong>Multi-Model Fallback Cascade</strong>:</p>
+<pre class="mermaid"><code>flowchart TD
+    Req["Inbound Request\n(Cache Miss)"] --&gt; P1{"Primary Provider\n(Google Gemini 3.5 Flash)"}
+
+    P1 -- "Healthy (CLOSED)" --&gt; UP1["Execute Gemini API"]
+    UP1 --&gt; Done["Return 200 OK to Client"]
+
+    P1 -- "Tripped (OPEN) or 429 Error" --&gt; P2{"Secondary Provider\n(OpenAI GPT-4o-mini)"}
+    P2 -- "Healthy (CLOSED)" --&gt; UP2["Execute OpenAI API"]
+    UP2 --&gt; Done
+
+    P2 -- "Tripped (OPEN) or 429 Error" --&gt; P3{"Tertiary Fallback\n(Local Ollama / Mock)"}
+    P3 --&gt; UP3["Execute Local Fallback"]
+    UP3 --&gt; Done</code></pre>
+<h3 id="cascade-execution-timing">Cascade Execution Timing<a class="headerlink" href="#cascade-execution-timing" title="Permanent link">&para;</a></h3>
+<p>Because an <code>OPEN</code> circuit breaker fast-fails in <span class="arithmatex">\(&lt; 0.001\text{ ms}\)</span>, escalating from a broken Gemini provider to an active OpenAI provider occurs in <strong>under 20 ms</strong>, completely transparent to the end-user application.</p>
 
 
 

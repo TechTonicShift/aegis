@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="High-throughput reverse proxy and dense semantic vector cache for LLMs.">
+        <meta name="description" content="Enterprise high-throughput reverse proxy, dense semantic vector cache, and multi-model resilience gateway for LLMs.">
       
       
         <meta name="author" content="TechTonicShift">
@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://techtonicshift.github.io/aegis/core-concepts/semantic-caching/">
       
       
-        <link rel="prev" href="../../architecture/request-lifecycle/">
+        <link rel="prev" href="../../architecture/streaming-sse/">
       
       
-        <link rel="next" href="../circuit-breaking/">
+        <link rel="next" href="../mathematical-foundations/">
       
       
         
@@ -314,11 +314,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../observability/dashboard/" class="md-tabs__link">
+        <a href="../../deployment/docker/" class="md-tabs__link">
           
   
   
-  Observability & Telemetry
+  Production & Deployment
 
         </a>
       </li>
@@ -334,11 +334,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../deployment/docker/" class="md-tabs__link">
+        <a href="../../observability/dashboard/" class="md-tabs__link">
           
   
   
-  Production Deployment
+  Observability & Monitoring
 
         </a>
       </li>
@@ -358,7 +358,27 @@
           
   
   
-  Empirical Benchmarks & ROI
+  Benchmarks & Economics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/real-world-use-cases/" class="md-tabs__link">
+          
+  
+  
+  Guides & Case Studies
 
         </a>
       </li>
@@ -552,7 +572,63 @@
   <span class="md-ellipsis">
     
   
-    Request Lifecycle
+    Request Execution Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/distributed-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture & Scaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/streaming-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming & SSE Engine
   
 
     
@@ -697,10 +773,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-aegis-solves-this" class="md-nav__link">
+  <a href="#the-natural-language-caching-dilemma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Aegis Solves This
+        The Natural Language Caching Dilemma
       
     </span>
   </a>
@@ -708,10 +784,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sensitivity-tuning" class="md-nav__link">
+  <a href="#the-vector-hypersphere-geometry" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sensitivity Tuning
+        The Vector Hypersphere Geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canonical-prompt-serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canonical Prompt Serialization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#similarity-threshold-tau-sensitivity-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity Threshold (\(\tau\)) Sensitivity &amp; Trade-Offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Similarity Threshold (\(\tau\)) Sensitivity &amp; Trade-Offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-false-positive-danger-zone-tau-075" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The False-Positive Danger Zone (\(\tau &lt; 0.75\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-invalidation-expiration-ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache Invalidation &amp; Expiration (TTL)
       
     </span>
   </a>
@@ -734,6 +860,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../circuit-breaking/" class="md-nav__link">
         
   
@@ -742,6 +896,34 @@
     
   
     Circuit Breaker & Failover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security, Auth & Guardrails
   
 
     
@@ -928,6 +1110,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration from Direct APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -967,7 +1177,7 @@
   <span class="md-ellipsis">
     
   
-    Observability & Telemetry
+    Production & Deployment
   
 
     
@@ -983,7 +1193,180 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Observability & Telemetry
+    Production & Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker & Compose Stacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Manifests & Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Hosting (Render & Cloudflare)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/production-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production Hardening & Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability & Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability & Monitoring
   
 
           </label>
@@ -1045,67 +1428,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Production Deployment
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Production Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -1113,70 +1435,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/docker/" class="md-nav__link">
+      <a href="../../observability/prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Docker & Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes Manifests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/cloud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cloud Hosting (Render & Cloudflare)
+    Prometheus & Grafana Setup
   
 
     
@@ -1229,7 +1495,7 @@
   <span class="md-ellipsis">
     
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
     
@@ -1245,7 +1511,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
           </label>
@@ -1265,7 +1531,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmark Suite Results
+    Empirical Benchmark Suite
   
 
     
@@ -1294,6 +1560,151 @@
     
   
     Enterprise Economic ROI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/performance-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides & Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/real-world-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-World Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/troubleshooting-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting & FAQ
   
 
     
@@ -1368,10 +1779,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-aegis-solves-this" class="md-nav__link">
+  <a href="#the-natural-language-caching-dilemma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Aegis Solves This
+        The Natural Language Caching Dilemma
       
     </span>
   </a>
@@ -1379,10 +1790,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sensitivity-tuning" class="md-nav__link">
+  <a href="#the-vector-hypersphere-geometry" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sensitivity Tuning
+        The Vector Hypersphere Geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canonical-prompt-serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canonical Prompt Serialization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#similarity-threshold-tau-sensitivity-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity Threshold (\(\tau\)) Sensitivity &amp; Trade-Offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Similarity Threshold (\(\tau\)) Sensitivity &amp; Trade-Offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-false-positive-danger-zone-tau-075" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The False-Positive Danger Zone (\(\tau &lt; 0.75\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-invalidation-expiration-ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache Invalidation &amp; Expiration (TTL)
       
     </span>
   </a>
@@ -1410,39 +1871,104 @@
 
 
 <h1 id="dense-semantic-vector-caching">Dense Semantic Vector Caching<a class="headerlink" href="#dense-semantic-vector-caching" title="Permanent link">&para;</a></h1>
-<p>Traditional caching systems (e.g. Redis key-value or LRU caches) match requests based on exact string equality or MD5 hash keys. In natural language interfaces, this pattern breaks down because users ask for the exact same information with different phrasing:</p>
-<ul>
-<li><strong>Query 1:</strong> <em>"How do I configure bridge networking in Docker containers?"</em></li>
-<li><strong>Query 2:</strong> <em>"Setting up Docker bridge network configuration guide"</em></li>
-</ul>
-<p>To an exact-string cache, these are two separate cache misses, causing unnecessary LLM API calls and latency spikes.</p>
+<p>Traditional caching systems (e.g. Redis key-value stores, Memcached, or HTTP reverse proxies) evaluate cache keys using exact string equality or MD5/SHA256 hashes. In conversational AI and natural language interfaces, this paradigm fails completely because users express identical intent using radically different phrasing, vocabulary, and syntax.</p>
 <hr />
-<h2 id="how-aegis-solves-this">How Aegis Solves This<a class="headerlink" href="#how-aegis-solves-this" title="Permanent link">&para;</a></h2>
-<p>Aegis implements <strong>Dense Semantic Vector Caching</strong>:</p>
-<pre class="mermaid"><code>flowchart LR
-    Prompt["User Prompt"] --&gt; Embedder["Vector Embedder"]
-    Embedder --&gt; Vec["Normalized Dense Vector"]
-    Vec --&gt; CosineSim{"Cosine Similarity\nvs Indexed Vectors"}
-    CosineSim -- "Similarity &gt;= Threshold" --&gt; Hit["Cache HIT (&lt;1ms)\nReturn Cached Output"]
-    CosineSim -- "Similarity &lt; Threshold" --&gt; Miss["Cache MISS\nRoute to LLM Provider"]</code></pre>
+<h2 id="the-natural-language-caching-dilemma">The Natural Language Caching Dilemma<a class="headerlink" href="#the-natural-language-caching-dilemma" title="Permanent link">&para;</a></h2>
+<p>Consider five real-world inbound prompts received by an enterprise cloud infrastructure chatbot:</p>
 <ol>
-<li><strong>Vector Embedding:</strong> Incoming prompt text is converted into a high-dimensional vector.</li>
-<li><code>gemini</code>: Uses Google Gemini <code>gemini-embedding-001</code> (3,072 dimensions) for rich semantic understanding.</li>
-<li><code>fast_local</code>: Sub-millisecond subword n-gram vectorizer for offline development and micro-benchmarks.</li>
-<li><strong>Vector Normalization:</strong> Embeddings are normalized to unit length upon insertion:
-   $<span class="arithmatex">\(\hat{v} = \frac{v}{\|v\|_2}\)</span>$</li>
-<li><strong>Dot-Product Cosine Similarity:</strong> In normalized vector space, cosine similarity is computed with a single dot product:
-   $<span class="arithmatex">\(\text{sim}(u, v) = u \cdot v\)</span>$</li>
-<li><strong>Threshold Evaluation:</strong> If the highest similarity score exceeds the configured <code>SIMILARITY_THRESHOLD</code> (default <code>0.85</code>), Aegis intercepts the request and returns the cached completion in <span class="arithmatex">\(&lt;1\text{ ms}\)</span>.</li>
+<li><em>"How do I configure bridge networking in Docker?"</em></li>
+<li><em>"Docker bridge network configuration guide"</em></li>
+<li><em>"Setting up bridge network for Docker containers"</em></li>
+<li><em>"Can you show me how to create a bridge network in docker daemon?"</em></li>
+<li><em>"Steps to establish container bridge networking in Docker"</em></li>
 </ol>
+<p>To an exact string cache, these represent <strong>five separate cache misses</strong>, requiring five separate upstream LLM inference calls, burning <strong>~1,200 ms and token costs per request</strong>.</p>
+<p>To a <strong>semantic cache</strong>, all five queries map to virtually identical regions of high-dimensional semantic space:</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph NaturalLanguage ["Inbound Natural Language Variations"]
+        Q1["How do I configure bridge networking in Docker?"]
+        Q2["Docker bridge network configuration guide"]
+        Q3["Setting up bridge network for Docker containers"]
+        Q4["Can you show me how to create a bridge network in docker?"]
+    end
+
+    Q1 &amp; Q2 &amp; Q3 &amp; Q4 --&gt; Normalizer["Prompt Canonicalizer &amp; Sanitizer"]
+    Normalizer --&gt; Embedder["Gemini 3072d Dense Vector Embedder"]
+
+    subgraph Hypersphere ["Unit Hypersphere S^(3071)"]
+        Embedder --&gt; V1["Vector v1"]
+        Embedder --&gt; V2["Vector v2"]
+        Embedder --&gt; V3["Vector v3"]
+        Embedder --&gt; V4["Vector v4"]
+
+        V1 ---|Sim = 0.941| V2
+        V2 ---|Sim = 0.928| V3
+        V3 ---|Sim = 0.952| V4
+    end
+
+    Hypersphere --&gt; Threshold{"Similarity &gt;= Threshold (tau = 0.82) ?"}
+    Threshold -- "YES" --&gt; HIT["Instant Cache HIT (&lt; 1ms)"]
+    Threshold -- "NO" --&gt; MISS["Route to Upstream LLM Provider"]</code></pre>
 <hr />
-<h2 id="sensitivity-tuning">Sensitivity Tuning<a class="headerlink" href="#sensitivity-tuning" title="Permanent link">&para;</a></h2>
-<p>You can adjust the similarity threshold based on your application's domain:</p>
+<h2 id="the-vector-hypersphere-geometry">The Vector Hypersphere Geometry<a class="headerlink" href="#the-vector-hypersphere-geometry" title="Permanent link">&para;</a></h2>
+<p>When an embedding model encodes text into a vector <span class="arithmatex">\(\mathbf{v} \in \mathbb{R}^d\)</span>, the direction of the vector represents the semantic meaning, while the magnitude often reflects word frequency or sentence length.</p>
+<p>To eliminate magnitude distortion, Aegis normalizes every vector to unit length:</p>
+<div class="arithmatex">\[\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|_2} = \frac{\mathbf{v}}{\sqrt{\sum_{i=1}^d v_i^2}}\]</div>
+<p>In unit vector space, every prompt resides on the surface of a unit hypersphere <span class="arithmatex">\(\mathbb{S}^{d-1}\)</span>. The cosine similarity between two unit vectors <span class="arithmatex">\(\hat{\mathbf{u}}\)</span> and <span class="arithmatex">\(\hat{\mathbf{v}}\)</span> simplifies directly to their inner dot product:</p>
+<div class="arithmatex">\[S_C(\hat{\mathbf{u}}, \hat{\mathbf{v}}) = \cos(\theta) = \hat{\mathbf{u}} \cdot \hat{\mathbf{v}} = \sum_{i=1}^d \hat{u}_i \hat{v}_i\]</div>
 <ul>
-<li><strong><code>0.88 - 0.92</code> (Strict):</strong> Recommended for code generation, mathematics, or factual QA where precision is paramount.</li>
-<li><strong><code>0.80 - 0.85</code> (Balanced):</strong> Recommended for customer support chatbots, search queries, and documentation lookups.</li>
-<li><strong><code>&lt; 0.80</code> (Aggressive):</strong> Maximum token savings; higher risk of returning loosely related completions.</li>
+<li>When <span class="arithmatex">\(\theta = 0^\circ \implies S_C = 1.0\)</span> (Identical semantic direction).</li>
+<li>When <span class="arithmatex">\(\theta = 90^\circ \implies S_C = 0.0\)</span> (Orthogonal, unrelated topics).</li>
+<li>When <span class="arithmatex">\(\theta = 180^\circ \implies S_C = -1.0\)</span> (Diametrically opposed concepts).</li>
 </ul>
+<hr />
+<h2 id="canonical-prompt-serialization">Canonical Prompt Serialization<a class="headerlink" href="#canonical-prompt-serialization" title="Permanent link">&para;</a></h2>
+<p>To prevent extraneous formatting differences from altering vector coordinates, Aegis applies deterministic prompt canonicalization before embedding:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonicalize_prompt</span><span class="p">(</span><span class="n">messages</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ChatMessage</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="sd">    Normalizes multi-turn message history into a canonical deterministic string.</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    Strips leading/trailing whitespace and filters null content.</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">    """</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">content</span> <span class="o">=</span> <span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">content</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">if</span> <span class="n">content</span><span class="p">:</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">msg</span><span class="o">.</span><span class="n">role</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This guarantees that:
+* Variations in whitespace around inputs do not affect the embedding.
+* Role prefixes (<code>system:</code>, <code>user:</code>, <code>assistant:</code>) preserve the context of multi-turn dialogues.</p>
+<hr />
+<h2 id="similarity-threshold-tau-sensitivity-trade-offs">Similarity Threshold (<span class="arithmatex">\(\tau\)</span>) Sensitivity &amp; Trade-Offs<a class="headerlink" href="#similarity-threshold-tau-sensitivity-trade-offs" title="Permanent link">&para;</a></h2>
+<p>The choice of similarity threshold <span class="arithmatex">\(\tau \in [0.0, 1.0]\)</span> governs the trade-off between <strong>Precision</strong> (avoiding false positive hits for subtly different questions) and <strong>Recall</strong> (maximizing token cost savings).</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Threshold tau | Classification Behavior | Typical Domains &amp; Use Cases
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>-----------------------------------------------------------------------------------
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>0.88 - 0.94   | Highly Strict          | Code synthesis, legal contract review, 
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>              | Minimal false positives| medical diagnosis, financial calculations.
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>-----------------------------------------------------------------------------------
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>0.82 - 0.86   | Balanced (Recommended) | Technical documentation, customer support,
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>              | Optimal ROI &amp; accuracy | knowledge base search, IT helpdesks.
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>-----------------------------------------------------------------------------------
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>0.75 - 0.80   | Highly Aggressive      | General FAQs, creative brainstorm chats,
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>              | Maximum token savings  | social media reply bots.
+</span></code></pre></div>
+<h3 id="the-false-positive-danger-zone-tau-075">The False-Positive Danger Zone (<span class="arithmatex">\(\tau &lt; 0.75\)</span>)<a class="headerlink" href="#the-false-positive-danger-zone-tau-075" title="Permanent link">&para;</a></h3>
+<p>If the threshold is set too low, queries with opposing intent may trigger unintended cache hits:
+* <em>"How do I delete my production database?"</em>
+* <em>"How do I backup my production database?"</em></p>
+<p>At <span class="arithmatex">\(\tau = 0.82\)</span>, Gemini's 3,072-dimensional embeddings distinguish these two intents with a similarity score of <span class="arithmatex">\(\approx 0.61\)</span>, correctly resulting in a <strong>Cache MISS</strong>.</p>
+<hr />
+<h2 id="cache-invalidation-expiration-ttl">Cache Invalidation &amp; Expiration (TTL)<a class="headerlink" href="#cache-invalidation-expiration-ttl" title="Permanent link">&para;</a></h2>
+<p>Aegis supports three mechanisms for vector cache invalidation:</p>
+<ol>
+<li><strong>Automatic Time-To-Live (TTL):</strong> Every cached entry stores a creation timestamp. During the nearest-neighbor search, candidates older than <code>ttl_seconds</code> (default 86,400 seconds = 24 hours) are skipped and lazily evicted:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">if</span> <span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">entry</span><span class="o">.</span><span class="n">created_at</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ttl_seconds</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">continue</span>  <span class="c1"># Expired</span>
+</span></code></pre></div></li>
+<li><strong>Explicit REST Endpoint Invalidation:</strong> Call <code>POST /cache/clear</code> to flush all indexed vectors and reset cache statistics.</li>
+<li><strong>CLI Invalidation:</strong> Execute <code>aegis flush</code> from any terminal.</li>
+</ol>
 
 
 

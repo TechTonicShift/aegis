@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="High-throughput reverse proxy and dense semantic vector cache for LLMs.">
+        <meta name="description" content="Enterprise high-throughput reverse proxy, dense semantic vector cache, and multi-model resilience gateway for LLMs.">
       
       
         <meta name="author" content="TechTonicShift">
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture-systems-design-overview" class="md-skip">
+        <a href="#system-architecture-engineering-design" class="md-skip">
           Skip to content
         </a>
       
@@ -314,11 +314,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../observability/dashboard/" class="md-tabs__link">
+        <a href="../../deployment/docker/" class="md-tabs__link">
           
   
   
-  Observability & Telemetry
+  Production & Deployment
 
         </a>
       </li>
@@ -334,11 +334,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../deployment/docker/" class="md-tabs__link">
+        <a href="../../observability/dashboard/" class="md-tabs__link">
           
   
   
-  Production Deployment
+  Observability & Monitoring
 
         </a>
       </li>
@@ -358,7 +358,27 @@
           
   
   
-  Empirical Benchmarks & ROI
+  Benchmarks & Economics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/real-world-use-cases/" class="md-tabs__link">
+          
+  
+  
+  Guides & Case Studies
 
         </a>
       </li>
@@ -580,10 +600,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#high-level-architectural-diagram" class="md-nav__link">
+  <a href="#global-system-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        High-Level Architectural Diagram
+        Global System Architecture
       
     </span>
   </a>
@@ -591,33 +611,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-module-anatomy" class="md-nav__link">
+  <a href="#detailed-subsystem-breakdown" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Module Anatomy
+        Detailed Subsystem Breakdown
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-principles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Design Principles
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Design Principles">
+    <nav class="md-nav" aria-label="Detailed Subsystem Breakdown">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-zero-extra-external-infrastructure-required" class="md-nav__link">
+  <a href="#1-ingress-canonical-normalization-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Zero Extra External Infrastructure Required
+        1. Ingress &amp; Canonical Normalization Layer
       
     </span>
   </a>
@@ -625,10 +634,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-strict-openai-rest-conformance" class="md-nav__link">
+  <a href="#2-dual-tier-vector-embedding-engine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Strict OpenAI REST Conformance
+        2. Dual-Tier Vector Embedding Engine
       
     </span>
   </a>
@@ -636,10 +645,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-fail-safe-cascading" class="md-nav__link">
+  <a href="#3-normalized-in-memory-vector-store" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Fail-Safe Cascading
+        3. Normalized In-Memory Vector Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-resilience-circuit-breaker-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Resilience &amp; Circuit Breaker State Machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-multi-provider-cascade-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Multi-Provider Cascade Orchestrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-live-observability-telemetry-ring-buffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Live Observability &amp; Telemetry Ring-Buffer
       
     </span>
   </a>
@@ -648,6 +690,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threading-asynchronous-concurrency-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threading &amp; Asynchronous Concurrency Model
+      
+    </span>
+  </a>
   
 </li>
       
@@ -674,7 +727,63 @@
   <span class="md-ellipsis">
     
   
-    Request Lifecycle
+    Request Execution Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture & Scaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streaming-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming & SSE Engine
   
 
     
@@ -784,6 +893,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../core-concepts/mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../core-concepts/circuit-breaking/" class="md-nav__link">
         
   
@@ -792,6 +929,34 @@
     
   
     Circuit Breaker & Failover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/security-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security, Auth & Guardrails
   
 
     
@@ -978,6 +1143,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration from Direct APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1017,7 +1210,7 @@
   <span class="md-ellipsis">
     
   
-    Observability & Telemetry
+    Production & Deployment
   
 
     
@@ -1033,7 +1226,180 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Observability & Telemetry
+    Production & Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker & Compose Stacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Manifests & Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Hosting (Render & Cloudflare)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/production-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production Hardening & Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability & Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability & Monitoring
   
 
           </label>
@@ -1095,67 +1461,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Production Deployment
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Production Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -1163,70 +1468,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/docker/" class="md-nav__link">
+      <a href="../../observability/prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Docker & Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes Manifests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/cloud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cloud Hosting (Render & Cloudflare)
+    Prometheus & Grafana Setup
   
 
     
@@ -1279,7 +1528,7 @@
   <span class="md-ellipsis">
     
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
     
@@ -1295,7 +1544,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
           </label>
@@ -1315,7 +1564,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmark Suite Results
+    Empirical Benchmark Suite
   
 
     
@@ -1344,6 +1593,151 @@
     
   
     Enterprise Economic ROI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/performance-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides & Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/real-world-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-World Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/troubleshooting-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting & FAQ
   
 
     
@@ -1418,10 +1812,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#high-level-architectural-diagram" class="md-nav__link">
+  <a href="#global-system-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        High-Level Architectural Diagram
+        Global System Architecture
       
     </span>
   </a>
@@ -1429,33 +1823,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-module-anatomy" class="md-nav__link">
+  <a href="#detailed-subsystem-breakdown" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Module Anatomy
+        Detailed Subsystem Breakdown
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-principles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Design Principles
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Design Principles">
+    <nav class="md-nav" aria-label="Detailed Subsystem Breakdown">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-zero-extra-external-infrastructure-required" class="md-nav__link">
+  <a href="#1-ingress-canonical-normalization-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Zero Extra External Infrastructure Required
+        1. Ingress &amp; Canonical Normalization Layer
       
     </span>
   </a>
@@ -1463,10 +1846,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-strict-openai-rest-conformance" class="md-nav__link">
+  <a href="#2-dual-tier-vector-embedding-engine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Strict OpenAI REST Conformance
+        2. Dual-Tier Vector Embedding Engine
       
     </span>
   </a>
@@ -1474,10 +1857,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-fail-safe-cascading" class="md-nav__link">
+  <a href="#3-normalized-in-memory-vector-store" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Fail-Safe Cascading
+        3. Normalized In-Memory Vector Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-resilience-circuit-breaker-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Resilience &amp; Circuit Breaker State Machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-multi-provider-cascade-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Multi-Provider Cascade Orchestrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-live-observability-telemetry-ring-buffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Live Observability &amp; Telemetry Ring-Buffer
       
     </span>
   </a>
@@ -1486,6 +1902,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threading-asynchronous-concurrency-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threading &amp; Asynchronous Concurrency Model
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1509,73 +1936,147 @@
   
 
 
-<h1 id="architecture-systems-design-overview">Architecture &amp; Systems Design Overview<a class="headerlink" href="#architecture-systems-design-overview" title="Permanent link">&para;</a></h1>
-<p>Aegis is architected following the <strong>Deep Module</strong> and <strong>Vertical Slice</strong> design principles popularized by John Ousterhout (<em>A Philosophy of Software Design</em>). Each module exposes a simple, cohesive interface while encapsulating sophisticated internal algorithms and state machines.</p>
+<h1 id="system-architecture-engineering-design">System Architecture &amp; Engineering Design<a class="headerlink" href="#system-architecture-engineering-design" title="Permanent link">&para;</a></h1>
+<p>Aegis AI Gateway is engineered around the <strong>Deep Module</strong> and <strong>Vertical Slice</strong> architecture principles formulated by John Ousterhout (<em>A Philosophy of Software Design</em>). Each subsystem presents an intentionally narrow, clean interface while encapsulating complex distributed systems primitives, linear algebra algorithms, and state machines.</p>
 <hr />
-<h2 id="high-level-architectural-diagram">High-Level Architectural Diagram<a class="headerlink" href="#high-level-architectural-diagram" title="Permanent link">&para;</a></h2>
+<h2 id="global-system-architecture">Global System Architecture<a class="headerlink" href="#global-system-architecture" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
-    Client["Client Application\n(OpenAI SDK, LangChain, cURL)"] 
-    --&gt;|HTTP POST /v1/chat/completions| Controller["Controller Layer\n(FastAPI Router &amp; Observability)"]
-
-    subgraph Aegis Core Gateway ["Aegis Gateway Engine"]
-        Controller --&gt; Engine["Gateway Orchestrator\n(aegis/brain/gateway_engine.py)"]
-
-        Engine --&gt; Embedder["Vector Embedder\n(Google Gemini / FastLocal)"]
-        Embedder --&gt; VectorStore[("In-Memory Vector Store\n(Cosine Similarity Index)")]
-
-        VectorStore -- "Similarity &gt;= Threshold\n[CACHE HIT]" --&gt; CacheReturn["Instant Response (&lt;1ms)\nX-Aegis-Cache: HIT\nX-Aegis-Latency-Ms: 0.18"]
-        CacheReturn --&gt; Controller
-
-        VectorStore -- "Similarity &lt; Threshold\n[CACHE MISS]" --&gt; Breaker{"Circuit Breaker Manager\n(State Machine)"}
-
-        Breaker --&gt;|State: CLOSED| P1["Primary: Google Gemini / OpenAI"]
-        Breaker --&gt;|State: OPEN (Trip on 429)| P2["Fallback: Secondary Provider"]
-        Breaker --&gt;|All Upstreams Failed| P3["Local Mock / Offline Provider"]
-
-        P1 --&gt; CacheWrite["Populate Vector Cache &amp; Telemetry Ring-Buffer"]
-        P2 --&gt; CacheWrite
-        P3 --&gt; CacheWrite
-        CacheWrite --&gt; Controller
+    subgraph ClientLayer ["Client &amp; Ingress Layer"]
+        C1["OpenAI Python / Node SDK"]
+        C2["LangChain / LlamaIndex / LiteLLM"]
+        C3["Direct REST Clients (cURL / HTTP)"]
     end
 
-    Controller --&gt;|Standard OpenAI Response + Tracing Headers| Client</code></pre>
+    C1 &amp; C2 &amp; C3 --&gt;|HTTP/1.1 or HTTP/2 POST /v1/chat/completions| Ingress["FastAPI / Uvicorn Ingress Controller\n(CORS, Virtual Auth, PII Masking)"]
+
+    subgraph AegisEngine ["Aegis Core Gateway Engine"]
+        Ingress --&gt; Normalizer["Prompt Canonicalizer &amp; Message Serializer"]
+        Normalizer --&gt; EmbedRouter{"Dual-Tier Embedder"}
+
+        EmbedRouter --&gt;|Production Tier| GeminiEmbed["Google Gemini Embedder\n(gemini-embedding-001, 3072d)"]
+        EmbedRouter --&gt;|Micro-Benchmark / Offline| FastLocal["FastLocal Hash Vectorizer\n(Subword n-gram 3072d)"]
+
+        GeminiEmbed &amp; FastLocal --&gt; NormalizedVec["Unit L2 Vector Normalization: ||v|| = 1.0"]
+
+        NormalizedVec --&gt; VectorStore[("Vector Store Engine\n(In-Memory Unit Cosine Index)")]
+
+        VectorStore --&gt; Decision{"Cosine Similarity &gt;= Threshold ?\n(tau = 0.82)"}
+
+        Decision -- "YES: Cache HIT (&lt;1ms)" --&gt; HitReconstruct["Response Assembler &amp; Telemetry Ticker\nX-Aegis-Cache: HIT\nLatency: 0.18ms"]
+
+        Decision -- "NO: Cache MISS" --&gt; BreakerCascade["Resilience Cascade Manager\n(Three-State Circuit Breaker FSM)"]
+
+        subgraph CircuitStateSystem ["Circuit Breaker Cascade"]
+            BreakerCascade --&gt; CB1{"Primary Provider\n(Google Gemini 3.5 Flash)"}
+            CB1 -- "Healthy (CLOSED)" --&gt; UP1["Execute Upstream Gemini API"]
+            CB1 -- "Tripped (OPEN)" --&gt; CB2{"Secondary Provider\n(OpenAI GPT-4o-mini)"}
+            CB2 -- "Healthy (CLOSED)" --&gt; UP2["Execute Upstream OpenAI API"]
+            CB2 -- "Tripped (OPEN)" --&gt; CB3["Mock / Local Offline Fallback"]
+        end
+
+        UP1 &amp; UP2 &amp; CB3 --&gt; AsyncWrite["Asynchronous Cache Write &amp; Vector Indexing"]
+        AsyncWrite --&gt; VectorStore
+        AsyncWrite --&gt; MissReconstruct["Response Assembler\nX-Aegis-Cache: MISS"]
+    end
+
+    subgraph ObservabilityLayer ["Observability &amp; Control Plane"]
+        VectorStore -.-&gt; RingBuffer["Telemetry Ring-Buffer\n(Last 50 Queries + Live Stats)"]
+        RingBuffer -.-&gt; Dashboard["Embedded Control Plane UI\n(/dashboard via Tailwind CSS)"]
+        RingBuffer -.-&gt; Metrics["Prometheus Metrics /metrics"]
+    end
+
+    HitReconstruct &amp; MissReconstruct --&gt;|OpenAI Conforming JSON Payload + Aegis Headers| ClientLayer</code></pre>
 <hr />
-<h2 id="core-module-anatomy">Core Module Anatomy<a class="headerlink" href="#core-module-anatomy" title="Permanent link">&para;</a></h2>
-<p>The repository follows a clean, highly modular layout:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aegis/
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── aegis/
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── core/                    # Foundation &amp; Shared Contracts
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   │   ├── config.py            # Typed dataclass settings and environment defaults
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   │   ├── models.py            # OpenAI-compliant Pydantic request/response schemas
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   │   └── benchmark.py         # Self-contained empirical benchmark harness
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── storage/                 # Data Persistence &amp; Vector Indexing
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   └── vector_store.py      # Normalized cosine similarity index &amp; ring-buffer
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── brain/                   # Orchestration &amp; Intelligence Layer
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   │   ├── embedder.py          # Gemini 3,072d dense &amp; FastLocal subword vectorizers
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   ├── circuit_breaker.py   # Three-state finite state machine per provider
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   │   └── gateway_engine.py    # Main request pipeline and cascade orchestrator
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── providers/               # Upstream Model Adapters
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   │   ├── base.py              # Abstract BaseProvider contract
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   │   ├── gemini_provider.py   # Google Gemini API adapter
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   │   ├── openai_provider.py   # OpenAI API adapter
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│   │   └── mock_provider.py     # Fault-injection mock adapter for testing
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── controller/              # HTTP Transport &amp; Visual Presentation
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   │   ├── router.py            # FastAPI REST endpoints &amp; observability headers
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   │   └── dashboard.py         # Embedded dark-mode Tailwind telemetry control plane
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   ├── cli.py                   # Global system command-line interface
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│   └── main.py                  # ASGI entry point, CORS middleware &amp; factory
-</span></code></pre></div>
+<h2 id="detailed-subsystem-breakdown">Detailed Subsystem Breakdown<a class="headerlink" href="#detailed-subsystem-breakdown" title="Permanent link">&para;</a></h2>
+<h3 id="1-ingress-canonical-normalization-layer">1. Ingress &amp; Canonical Normalization Layer<a class="headerlink" href="#1-ingress-canonical-normalization-layer" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/controller/router.py</code> &amp; <code>aegis/core/models.py</code></li>
+<li><strong>Responsibilities:</strong><ul>
+<li>Ingests JSON payloads conforming to <code>ChatCompletionRequest</code>.</li>
+<li>Enforces Pydantic schema validation for message structure, model strings, and parameter constraints.</li>
+<li>Performs <strong>Prompt Canonicalization</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_prompt_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="c1"># Extracts roles and contents sequentially: "system: ... \nuser: ... \nassistant: ..."</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">role</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">messages</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">content</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="p">)</span>
+</span></code></pre></div></li>
+<li>By deterministically structuring multi-role messages into a single canonical string, semantically equivalent prompts map to identical positions on the unit hypersphere regardless of whitespace variations.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-dual-tier-vector-embedding-engine">2. Dual-Tier Vector Embedding Engine<a class="headerlink" href="#2-dual-tier-vector-embedding-engine" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/brain/embedder.py</code></li>
+<li><strong>Interface:</strong> <code>BaseEmbedder.embed_text(text: str) -&gt; List[float]</code></li>
+<li><strong>Implementations:</strong><ul>
+<li><strong><code>GeminiEmbedder</code> (Production):</strong> Communicates with Google's <code>gemini-embedding-001</code> endpoint over an optimized HTTP/2 connection pool. Produces rich <strong>3,072-dimensional</strong> semantic embeddings that capture nuanced programmatic, architectural, and contextual intent.</li>
+<li><strong><code>FastLocalEmbedder</code> (Offline / Dev / Micro-Benchmarks):</strong> A zero-network, high-throughput subword hash vectorizer. It hashes character <span class="arithmatex">\(n\)</span>-grams (3-to-6 grams) into a 3,072-dimensional feature space using non-cryptographic murmur-inspired hashing followed by L2 unit normalization. It processes prompts in <span class="arithmatex">\(&lt; 15\,\mu\text{s}\)</span>, ideal for CI pipelines and offline development.</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-normalized-in-memory-vector-store">3. Normalized In-Memory Vector Store<a class="headerlink" href="#3-normalized-in-memory-vector-store" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/storage/vector_store.py</code></li>
+<li><strong>Interface:</strong> <code>InMemoryVectorStore</code></li>
+<li><strong>Mathematical Property:</strong> By ensuring every stored vector is normalized upon insertion:
+    $<span class="arithmatex">\(\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|_2} \quad \text{such that} \quad \|\hat{\mathbf{v}}\|_2 = 1.0\)</span>$
+    The cosine similarity calculation reduces to a single vectorized matrix-vector dot product:
+    $<span class="arithmatex">\(S_C(\mathbf{q}, \mathbf{k}_i) = \mathbf{q} \cdot \mathbf{k}_i = \sum_{j=1}^{d} q_j k_{i,j}\)</span>$</li>
+<li><strong>Memory Layout &amp; Complexity:</strong><ul>
+<li>Contiguous NumPy <code>float32</code> arrays stored in RAM.</li>
+<li>Space complexity: <span class="arithmatex">\(\mathcal{O}(N \cdot d)\)</span> where <span class="arithmatex">\(d = 3072\)</span>. For 10,000 cached prompts, total vector memory is only <span class="arithmatex">\(\approx 122.88\text{ MB}\)</span>.</li>
+<li>Search time: Exact brute-force vector search executes in <span class="arithmatex">\(\approx 80\,\mu\text{s}\)</span> for 1,000 entries on modern AVX2 CPUs.</li>
+<li>Automatic TTL expiration: Entries older than <code>ttl_seconds</code> (default 86,400s / 24 hours) are evicted automatically during scan.</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-resilience-circuit-breaker-state-machine">4. Resilience &amp; Circuit Breaker State Machine<a class="headerlink" href="#4-resilience-circuit-breaker-state-machine" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/brain/circuit_breaker.py</code></li>
+<li><strong>Interface:</strong> <code>CircuitBreakerManager</code></li>
+<li><strong>Pattern:</strong> Finite State Machine with three distinct states:
+    <pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; CLOSED: Initial Healthy State
+    CLOSED --&gt; OPEN: Consecutive Failures &gt;= failure_threshold (3)
+    OPEN --&gt; HALF_OPEN: Cooldown Elapsed (recovery_timeout = 30s)
+    HALF_OPEN --&gt; CLOSED: Probe Request Succeeds
+    HALF_OPEN --&gt; OPEN: Probe Request Fails</code></pre></li>
+<li><strong>Failure Interception:</strong> Catches HTTP 429 (Rate Limits), HTTP 500/502/503/504 (Server Errors), and <code>httpx.TimeoutException</code>.</li>
+<li><strong>Zero Overhead on Outage:</strong> When a provider is <code>OPEN</code>, <code>can_call(provider)</code> returns <code>False</code> in <span class="arithmatex">\(0.001\text{ ms}\)</span>. Traffic skips the broken provider instantly without waiting for connection timeouts.</li>
+</ul>
+<h3 id="5-multi-provider-cascade-orchestrator">5. Multi-Provider Cascade Orchestrator<a class="headerlink" href="#5-multi-provider-cascade-orchestrator" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/brain/gateway_engine.py</code> &amp; <code>aegis/providers/</code></li>
+<li><strong>Interface:</strong> <code>GatewayEngine.execute(request: ChatCompletionRequest) -&gt; ChatCompletionResponse</code></li>
+<li><strong>Cascade Sequence:</strong><ol>
+<li>Check semantic cache. If hit, return cached response immediately.</li>
+<li>If miss, iterate through ordered fallback chain:
+   $<span class="arithmatex">\(\text{Primary (Gemini)} \xrightarrow{\text{on 429/5xx}} \text{Secondary (OpenAI)} \xrightarrow{\text{on 429/5xx}} \text{Tertiary (Mock/Local)}\)</span>$</li>
+<li>The first healthy provider to succeed returns the completion.</li>
+<li>Concurrently, the engine registers a success in the circuit breaker, computes vector similarity, inserts the prompt-response pair into the vector store, and logs telemetry.</li>
+</ol>
+</li>
+</ul>
+<h3 id="6-live-observability-telemetry-ring-buffer">6. Live Observability &amp; Telemetry Ring-Buffer<a class="headerlink" href="#6-live-observability-telemetry-ring-buffer" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Location:</strong> <code>aegis/controller/dashboard.py</code> &amp; <code>aegis/storage/vector_store.py</code></li>
+<li><strong>Telemetry Data Model:</strong> Fixed-size ring buffer holding the last 50 queries with execution metadata:<ul>
+<li>Timestamp, masked prompt text, cache hit boolean, provider identifier, latency in milliseconds, tokens saved.</li>
+</ul>
+</li>
+<li><strong>Cost Avoidance Engine:</strong>
+    $<span class="arithmatex">\(\text{Savings USD} = \frac{\text{Total Tokens Saved}}{1,000} \times \$0.002\)</span>$</li>
+<li><strong>Control Plane UI:</strong> Self-contained Single Page Application (SPA) built with Tailwind CSS, polling <code>/metrics</code> every 2,500 ms for continuous real-time monitoring.</li>
+</ul>
 <hr />
-<h2 id="design-principles">Design Principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
-<h3 id="1-zero-extra-external-infrastructure-required">1. Zero Extra External Infrastructure Required<a class="headerlink" href="#1-zero-extra-external-infrastructure-required" title="Permanent link">&para;</a></h3>
-<p>Many modern semantic caches force developers to deploy, configure, and maintain separate vector database clusters (Pinecone, Weaviate, Milvus). Aegis includes an <strong>optimized in-memory cosine similarity engine</strong> with <span class="arithmatex">\(O(1)\)</span> dot-product evaluations, enabling single-binary or single-container deployments that run with <strong>zero external database dependencies</strong>.</p>
-<h3 id="2-strict-openai-rest-conformance">2. Strict OpenAI REST Conformance<a class="headerlink" href="#2-strict-openai-rest-conformance" title="Permanent link">&para;</a></h3>
-<p>Aegis adheres 100% to the OpenAI Chat Completions API specification:
-* Request payload: <code>{"model": "...", "messages": [{"role": "user", "content": "..."}]}</code>
-* Response payload: <code>ChatCompletionResponse</code> with <code>id</code>, <code>object="chat.completion"</code>, <code>choices</code>, and <code>usage</code>.
-* Any application or agent built with LangChain, LlamaIndex, AutoGen, CrewAI, or the OpenAI SDK integrates with Aegis by changing a single parameter: <code>base_url="http://localhost:8000/v1"</code>.</p>
-<h3 id="3-fail-safe-cascading">3. Fail-Safe Cascading<a class="headerlink" href="#3-fail-safe-cascading" title="Permanent link">&para;</a></h3>
-<p>If upstream providers experience rate limits (HTTP 429), server errors (500/503), or network dropouts, Aegis guarantees client resilience through its multi-model circuit breaker cascade, preventing downstream application crashes.</p>
+<h2 id="threading-asynchronous-concurrency-model">Threading &amp; Asynchronous Concurrency Model<a class="headerlink" href="#threading-asynchronous-concurrency-model" title="Permanent link">&para;</a></h2>
+<p>Aegis is built on Python's <code>asyncio</code> event loop powered by <code>uvicorn</code> and <code>uvloop</code>:</p>
+<ul>
+<li><strong>Non-Blocking I/O:</strong> All outbound upstream calls use <code>httpx.AsyncClient</code> with configured connection pools (<code>max_connections=100</code>, <code>max_keepalive_connections=20</code>).</li>
+<li><strong>In-Memory Concurrency:</strong> Python's Global Interpreter Lock (GIL) is released during vector dot-product computations in NumPy (which execute in optimized C / OpenBLAS / Accelerate routines).</li>
+<li><strong>Async Cache Insertion:</strong> In cache-miss scenarios, writing to the in-memory cache and updating the telemetry ring buffer executes synchronously in the event loop in under <span class="arithmatex">\(5\,\mu\text{s}\)</span>, introducing zero perceptible latency to the client response pipeline.</li>
+</ul>
 
 
 

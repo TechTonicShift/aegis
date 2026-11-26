@@ -2,70 +2,110 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://techtonicshift.github.io/aegis/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/api-reference/endpoints/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/architecture/distributed-scaling/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/architecture/overview/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/architecture/request-lifecycle/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/architecture/streaming-sse/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/benchmarks/economic-roi/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/benchmarks/empirical-results/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/benchmarks/performance-tuning/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/core-concepts/circuit-breaking/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/core-concepts/extending-providers/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/core-concepts/mathematical-foundations/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/core-concepts/security-guardrails/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/core-concepts/semantic-caching/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/deployment/cloud/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/deployment/docker/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/deployment/kubernetes/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/deployment/production-hardening/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/getting-started/cli/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/getting-started/client-integration/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/getting-started/migration-guide/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/getting-started/quickstart/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/guides/real-world-use-cases/</loc>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/guides/troubleshooting-faq/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/observability/dashboard/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
+    </url>
+    <url>
+         <loc>https://techtonicshift.github.io/aegis/observability/prometheus-grafana/</loc>
+         <lastmod>2026-11-26</lastmod>
     </url>
     <url>
          <loc>https://techtonicshift.github.io/aegis/observability/telemetry-api/</loc>
-         <lastmod>2026-11-21</lastmod>
+         <lastmod>2026-11-26</lastmod>
     </url>
 </urlset>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="High-throughput reverse proxy and dense semantic vector cache for LLMs.">
+        <meta name="description" content="Enterprise high-throughput reverse proxy, dense semantic vector cache, and multi-model resilience gateway for LLMs.">
       
       
         <meta name="author" content="TechTonicShift">
@@ -314,11 +314,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../observability/dashboard/" class="md-tabs__link">
+        <a href="../../deployment/docker/" class="md-tabs__link">
           
   
   
-  Observability & Telemetry
+  Production & Deployment
 
         </a>
       </li>
@@ -334,11 +334,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../deployment/docker/" class="md-tabs__link">
+        <a href="../../observability/dashboard/" class="md-tabs__link">
           
   
   
-  Production Deployment
+  Observability & Monitoring
 
         </a>
       </li>
@@ -358,7 +358,27 @@
           
   
   
-  Empirical Benchmarks & ROI
+  Benchmarks & Economics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/real-world-use-cases/" class="md-tabs__link">
+          
+  
+  
+  Guides & Case Studies
 
         </a>
       </li>
@@ -552,7 +572,63 @@
   <span class="md-ellipsis">
     
   
-    Request Lifecycle
+    Request Execution Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/distributed-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture & Scaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/streaming-sse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming & SSE Engine
   
 
     
@@ -662,6 +738,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../core-concepts/mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../core-concepts/circuit-breaking/" class="md-nav__link">
         
   
@@ -670,6 +774,34 @@
     
   
     Circuit Breaker & Failover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core-concepts/security-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security, Auth & Guardrails
   
 
     
@@ -870,10 +1002,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#command-overview" class="md-nav__link">
+  <a href="#command-hierarchy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Command Overview
+        Command Hierarchy
       
     </span>
   </a>
@@ -893,10 +1025,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#options" class="md-nav__link">
+  <a href="#command-flags-arguments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Options:
+        Command Flags &amp; Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Usage:
       
     </span>
   </a>
@@ -921,10 +1064,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-output" class="md-nav__link">
+  <a href="#options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example Output:
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Run:
       
     </span>
   </a>
@@ -949,10 +1103,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#displays" class="md-nav__link">
+  <a href="#options_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Displays:
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal Output:
       
     </span>
   </a>
@@ -972,6 +1137,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="4. aegis flush">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -999,6 +1192,34 @@
     
   
     Client SDK Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration from Direct APIs
   
 
     
@@ -1051,7 +1272,7 @@
   <span class="md-ellipsis">
     
   
-    Observability & Telemetry
+    Production & Deployment
   
 
     
@@ -1067,7 +1288,180 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Observability & Telemetry
+    Production & Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker & Compose Stacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Manifests & Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Hosting (Render & Cloudflare)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/production-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production Hardening & Ops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability & Monitoring
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability & Monitoring
   
 
           </label>
@@ -1129,67 +1523,6 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Production Deployment
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Production Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
               
                 
   
@@ -1197,70 +1530,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/docker/" class="md-nav__link">
+      <a href="../../observability/prometheus-grafana/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Docker & Compose
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes Manifests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../deployment/cloud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cloud Hosting (Render & Cloudflare)
+    Prometheus & Grafana Setup
   
 
     
@@ -1313,7 +1590,7 @@
   <span class="md-ellipsis">
     
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
     
@@ -1329,7 +1606,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Empirical Benchmarks & ROI
+    Benchmarks & Economics
   
 
           </label>
@@ -1349,7 +1626,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmark Suite Results
+    Empirical Benchmark Suite
   
 
     
@@ -1378,6 +1655,151 @@
     
   
     Enterprise Economic ROI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/performance-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides & Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/real-world-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-World Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/troubleshooting-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting & FAQ
   
 
     
@@ -1452,10 +1874,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#command-overview" class="md-nav__link">
+  <a href="#command-hierarchy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Command Overview
+        Command Hierarchy
       
     </span>
   </a>
@@ -1475,10 +1897,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#options" class="md-nav__link">
+  <a href="#command-flags-arguments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Options:
+        Command Flags &amp; Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Usage:
       
     </span>
   </a>
@@ -1503,10 +1936,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-output" class="md-nav__link">
+  <a href="#options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example Output:
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Run:
       
     </span>
   </a>
@@ -1531,10 +1975,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#displays" class="md-nav__link">
+  <a href="#options_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Displays:
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal Output:
       
     </span>
   </a>
@@ -1554,6 +2009,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="4. aegis flush">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1578,68 +2061,146 @@
 
 
 <h1 id="cli-toolkit-reference">CLI Toolkit Reference<a class="headerlink" href="#cli-toolkit-reference" title="Permanent link">&para;</a></h1>
-<p>Aegis includes a dedicated command-line interface (<code>aegis</code>) installed automatically with the package.</p>
+<p>The <code>aegis</code> command-line utility provides administrative controls for managing the gateway lifecycle, executing empirical performance benchmarks, querying live telemetry statistics, and flushing cache stores.</p>
 <hr />
-<h2 id="command-overview">Command Overview<a class="headerlink" href="#command-overview" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>usage: aegis [-h] [-v] {start,serve,benchmark,stats,flush,clear-cache} ...
+<h2 id="command-hierarchy">Command Hierarchy<a class="headerlink" href="#command-hierarchy" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aegis [--version] [--help] &lt;command&gt; [options]
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Aegis AI Gateway CLI - High-throughput reverse proxy with semantic vector caching.
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>positional arguments:
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  {start,serve,benchmark,stats,flush,clear-cache}
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    start (serve)       Launch the Aegis proxy server &amp; dashboard
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    benchmark           Run local semantic caching benchmark
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    stats               Fetch live metrics from a running Aegis gateway
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    flush (clear-cache) Flush the gateway's semantic cache
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Commands:
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  start (serve)        Launch the reverse proxy server and control plane dashboard
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  benchmark            Run the automated empirical benchmark suite across 5 prompt clusters
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  stats                Fetch real-time metrics, hit ratios, and financial savings
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  flush (clear-cache)  Flush the in-memory or distributed vector cache
 </span></code></pre></div>
 <hr />
 <h2 id="1-aegis-start-or-aegis-serve">1. <code>aegis start</code> (or <code>aegis serve</code>)<a class="headerlink" href="#1-aegis-start-or-aegis-serve" title="Permanent link">&para;</a></h2>
-<p>Launches the reverse proxy and control plane dashboard.</p>
+<p>Starts the high-performance ASGI server powered by Uvicorn.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aegis<span class="w"> </span>start<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<h3 id="command-flags-arguments">Command Flags &amp; Arguments<a class="headerlink" href="#command-flags-arguments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--host</code></td>
+<td style="text-align: left;"><code>STRING</code></td>
+<td style="text-align: left;"><code>0.0.0.0</code></td>
+<td style="text-align: left;">Network interface to bind. Use <code>127.0.0.1</code> for local-only binding.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-p, --port</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;"><code>8000</code></td>
+<td style="text-align: left;">Port on which the gateway listens.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--threshold</code></td>
+<td style="text-align: left;"><code>FLOAT</code></td>
+<td style="text-align: left;"><code>0.85</code></td>
+<td style="text-align: left;">Cosine similarity threshold <span class="arithmatex">\(\tau \in [0.0, 1.0]\)</span> for cache hits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--embedder</code></td>
+<td style="text-align: left;"><code>CHOICE</code></td>
+<td style="text-align: left;"><code>gemini</code></td>
+<td style="text-align: left;">Embedder backend: <code>gemini</code> (dense 3072d) or <code>fast_local</code> (hash vectorizer).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--reload</code></td>
+<td style="text-align: left;"><code>FLAG</code></td>
+<td style="text-align: left;"><code>False</code></td>
+<td style="text-align: left;">Enables auto-reloading upon Python code modifications (development only).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--workers</code></td>
+<td style="text-align: left;"><code>INTEGER</code></td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">Number of worker processes (recommended: <span class="arithmatex">\(2 \times \text{CPU cores} + 1\)</span> for multi-core scaling).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-usage">Example Usage:<a class="headerlink" href="#example-usage" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Production launch with customized similarity threshold</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>aegis<span class="w"> </span>start<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span>--threshold<span class="w"> </span><span class="m">0</span>.82<span class="w"> </span>--embedder<span class="w"> </span>gemini
+</span></code></pre></div>
+<hr />
+<h2 id="2-aegis-benchmark">2. <code>aegis benchmark</code><a class="headerlink" href="#2-aegis-benchmark" title="Permanent link">&para;</a></h2>
+<p>Executes the automated empirical benchmark harness. Tests 14 real-world queries partitioned across 5 semantic equivalence clusters over multiple iterations to measure exact latency distributions, hit ratios, and throughput acceleration.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aegis<span class="w"> </span>benchmark<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="options">Options:<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>--host TEXT</code>: Host interface to bind (default: <code>0.0.0.0</code>).</li>
-<li><code>-p, --port INTEGER</code>: Port to listen on (default: <code>8000</code>).</li>
-<li><code>--reload</code>: Enable hot reloading for local development.</li>
-<li><code>--threshold FLOAT</code>: Set minimum cosine similarity for cache hits (e.g. <code>0.85</code>).</li>
-<li><code>--embedder [fast_local|gemini]</code>: Select the embedding engine.</li>
+<li><code>-n, --iterations INTEGER</code>: Number of test sweeps across all 14 prompts (default: <code>3</code>).</li>
+<li><code>--threshold FLOAT</code>: Override similarity threshold during benchmark (default: <code>0.82</code>).</li>
 </ul>
-<hr />
-<h2 id="2-aegis-benchmark">2. <code>aegis benchmark</code><a class="headerlink" href="#2-aegis-benchmark" title="Permanent link">&para;</a></h2>
-<p>Executes empirical micro-benchmarks against realistic semantic prompt clusters to evaluate latency reduction and hit rates.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>aegis<span class="w"> </span>benchmark<span class="w"> </span><span class="o">[</span>-n<span class="w"> </span>ITERATIONS<span class="o">]</span>
+<h3 id="example-run">Example Run:<a class="headerlink" href="#example-run" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aegis<span class="w"> </span>benchmark<span class="w"> </span>--iterations<span class="w"> </span><span class="m">5</span>
 </span></code></pre></div>
-<h3 id="example-output">Example Output:<a class="headerlink" href="#example-output" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>----------------------------------------------------------------------
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Metric                           | Cache Miss (Live)  | Cache Hit (Aegis) 
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>----------------------------------------------------------------------
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Mean Latency                     |         1202.04 ms |            0.35 ms
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>P50 Median Latency               |         1201.99 ms |            0.35 ms
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>P90 Latency                      |         1203.03 ms |            0.52 ms
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>P99 Tail Latency                 |         1203.15 ms |            0.52 ms
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>----------------------------------------------------------------------
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>[*] Overall Latency Reduction: 99.97%
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>[*] Throughput Acceleration:   3434.4x faster
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>====================================================================================
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  AEGIS AI GATEWAY: EMPIRICAL LATENCY &amp; CACHE HIT BENCHMARK
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>====================================================================================
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>[*] Embedder: Google Gemini Dense Vectors (3,072d) / FastLocal Vectors
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>[*] Upstream Provider: Frontier LLM (~1,200ms simulated latency)
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>[*] Similarity Threshold: 0.82
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>------------------------------------------------------------------------------------
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>Metric                           | Cache Miss (Live)  | Cache Hit (Aegis Semantic) 
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>------------------------------------------------------------------------------------
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>Mean Latency                     |        1,202.19 ms |                    0.22 ms
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>P50 Median Latency               |        1,202.03 ms |                    0.15 ms
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>P90 Latency                      |        1,203.00 ms |                    0.57 ms
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>P99 Tail Latency                 |        1,203.05 ms |                    0.74 ms
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>------------------------------------------------------------------------------------
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>[*] Overall Latency Reduction: 99.98%
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>[*] Throughput Acceleration:   5,400x faster
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>[*] Cache Hit Ratio:          64.3% (9 / 14 prompts per cluster)
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>====================================================================================
 </span></code></pre></div>
 <hr />
 <h2 id="3-aegis-stats">3. <code>aegis stats</code><a class="headerlink" href="#3-aegis-stats" title="Permanent link">&para;</a></h2>
-<p>Queries live telemetry from a running gateway instance and outputs metrics to terminal.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aegis<span class="w"> </span>stats<span class="w"> </span><span class="o">[</span>--url<span class="w"> </span>http://localhost:8000<span class="o">]</span>
+<p>Queries a live, running gateway instance via its REST management endpoint and displays formatted metrics directly in your terminal.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aegis<span class="w"> </span>stats<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </span></code></pre></div>
-<h3 id="displays">Displays:<a class="headerlink" href="#displays" title="Permanent link">&para;</a></h3>
+<h3 id="options_1">Options:<a class="headerlink" href="#options_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Cached Vector Count</li>
-<li>Total Queries Processed</li>
-<li>Cache Hit Ratio (%)</li>
-<li>Total Tokens Saved</li>
-<li>Avoided API Costs ($ USD)</li>
-<li>Circuit Breaker Health Statuses</li>
+<li><code>--url TEXT</code>: Target gateway base URL (default: <code>http://localhost:8000</code>).</li>
+<li><code>--json</code>: Output raw machine-readable JSON (useful for shell scripting and monitoring daemons).</li>
 </ul>
+<h3 id="terminal-output">Terminal Output:<a class="headerlink" href="#terminal-output" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>=========================================================
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  AEGIS AI GATEWAY: LIVE TELEMETRY REPORT
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>=========================================================
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  Gateway Target URL:        http://localhost:8000
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  Total Inbound Queries:     1,420
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  Semantic Cache Hits:       986
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  Global Hit Ratio:          69.44%
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>  Active Vector Entries:     434
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>  Total Tokens Saved:        62,400
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>  Estimated Cost Avoidance:  $0.1248 USD
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>  Circuit Breaker (gemini):  CLOSED (Healthy)
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>  Circuit Breaker (openai):  CLOSED (Healthy)
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>=========================================================
+</span></code></pre></div>
 <hr />
 <h2 id="4-aegis-flush">4. <code>aegis flush</code><a class="headerlink" href="#4-aegis-flush" title="Permanent link">&para;</a></h2>
-<p>Clears the in-memory vector store on a running gateway instance without restarting the process.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aegis<span class="w"> </span>flush<span class="w"> </span><span class="o">[</span>--url<span class="w"> </span>http://localhost:8000<span class="o">]</span>
+<p>Issues a cache eviction command to the target gateway, clearing all active indexed vectors and resetting query telemetry without requiring a process restart.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>aegis<span class="w"> </span>flush<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</span></code></pre></div>
+<h3 id="options_2">Options:<a class="headerlink" href="#options_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>--url TEXT</code>: Target gateway base URL (default: <code>http://localhost:8000</code>).</li>
+</ul>
+<h3 id="example">Example:<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>aegis<span class="w"> </span>flush<span class="w"> </span>--url<span class="w"> </span>http://localhost:8000
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="o">[</span>OK<span class="o">]</span><span class="w"> </span>Successfully<span class="w"> </span>flushed<span class="w"> </span><span class="m">434</span><span class="w"> </span>vector<span class="w"> </span>entries<span class="w"> </span>from<span class="w"> </span>Aegis<span class="w"> </span>cache<span class="w"> </span>on<span class="w"> </span>http://localhost:8000.
 </span></code></pre></div>
 
 
