@@ -1,127 +1,195 @@
-# Extending Providers & Custom Adapters
+# Provider Extensibility & Custom Backends
 
-Aegis is built around an extensible adapter architecture. You can easily integrate new commercial providers (Anthropic Claude, Mistral, Cohere), open-source inference servers (Ollama, vLLM, TGI), or custom enterprise microservices.
+Aegis uses the **Strategy Pattern** for model providers. All upstream model adapters inherit from the abstract contract `BaseProvider` located in `aegis/providers/base.py`.
+
+Adding support for custom LLM engines—whether self-hosted models running on **Ollama / vLLM**, or proprietary APIs like **Anthropic Claude** and **AWS Bedrock**—takes fewer than 60 lines of Python.
 
 ---
 
 ## The `BaseProvider` Contract
 
-All model adapters in Aegis inherit from `BaseProvider` located at `aegis/providers/base.py`:
+Every provider must implement the abstract method `generate_chat_completion`:
 
 ```python
 from abc import ABC, abstractmethod
 from aegis.core.models import ChatCompletionRequest, ChatCompletionResponse
 
 class BaseProvider(ABC):
-    @property
-    @abstractmethod
-    def name(self) -> str:
-        """Unique provider identifier (e.g. 'anthropic', 'ollama')."""
-        pass
+    def __init__(self, name: str, settings: Optional[Settings] = None):
+        self.name = name
+        self.settings = settings
 
     @abstractmethod
     async def generate_chat_completion(
         self, request: ChatCompletionRequest
     ) -> ChatCompletionResponse:
         """
-        Execute chat inference against the upstream provider.
-        Must raise an Exception if HTTP 429, 5xx, or network failure occurs.
+        Executes inference against upstream model provider and transforms
+        the result into standard ChatCompletionResponse schema.
         """
         pass
 ```
 
 ---
 
-## Example: Building an Ollama Local Model Adapter
+## Recipe 1: Self-Hosted Ollama / Local Llama 3
 
-Here is a complete, production-ready implementation of an adapter for a locally hosted **Ollama** instance:
+Deploying local open-weights models (e.g. Llama 3, Mistral, DeepSeek) through an Ollama instance:
 
 ```python
-import httpx
-import uuid
 import time
+import httpx
 from aegis.providers.base import BaseProvider
 from aegis.core.models import (
     ChatCompletionRequest,
     ChatCompletionResponse,
     ChatChoice,
-    ChatChoiceMessage,
+    ChatMessage,
     UsageInfo,
 )
 
 class OllamaProvider(BaseProvider):
-    def __init__(self, base_url: str = "http://localhost:11434", model: str = "llama3:8b"):
-        self._base_url = base_url.rstrip("/")
-        self._model = model
-
-    @property
-    def name(self) -> str:
-        return f"ollama_{self._model}"
+    def __init__(self, host: str = "http://localhost:11434"):
+        super().__init__(name="ollama")
+        self.host = host
+        self.client = httpx.AsyncClient(timeout=60.0)
 
     async def generate_chat_completion(
         self, request: ChatCompletionRequest
     ) -> ChatCompletionResponse:
-        # Format OpenAI messages to Ollama format
-        ollama_messages = [
-            {"role": m.role, "content": m.content}
-            for m in request.messages
-        ]
+        prompt_text = request.get_prompt_text()
+        
+        # Dispatch to Ollama REST API
+        resp = await self.client.post(
+            f"{self.host}/api/generate",
+            json={
+                "model": request.model or "llama3",
+                "prompt": prompt_text,
+                "stream": False,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        
+        content = data.get("response", "")
+        eval_count = data.get("eval_count", 0)
+        prompt_eval_count = data.get("prompt_eval_count", 0)
 
-        payload = {
-            "model": self._model,
-            "messages": ollama_messages,
-            "stream": False,
-        }
-
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.post(f"{self._base_url}/api/chat", json=payload)
-            if resp.status_code != 200:
-                raise RuntimeError(f"Ollama failure: {resp.status_code} - {resp.text}")
-
-            data = resp.json()
-            message_content = data["message"]["content"]
-            prompt_tokens = data.get("prompt_eval_count", 0)
-            completion_tokens = data.get("eval_count", 0)
-
-            return ChatCompletionResponse(
-                id=f"chatcmpl-ollama-{uuid.uuid4().hex[:8]}",
-                created=int(time.time()),
-                model=self._model,
-                provider_used=self.name,
-                choices=[
-                    ChatChoice(
-                        index=0,
-                        message=ChatChoiceMessage(role="assistant", content=message_content),
-                        finish_reason="stop",
-                    )
-                ],
-                usage=UsageInfo(
-                    prompt_tokens=prompt_tokens,
-                    completion_tokens=completion_tokens,
-                    total_tokens=prompt_tokens + completion_tokens,
-                ),
-            )
+        return ChatCompletionResponse(
+            id=f"chatcmpl-ollama-{int(time.time()*1000)}",
+            created=int(time.time()),
+            model=request.model or "llama3",
+            choices=[
+                ChatChoice(
+                    index=0,
+                    message=ChatMessage(role="assistant", content=content),
+                    finish_reason="stop",
+                )
+            ],
+            usage=UsageInfo(
+                prompt_tokens=prompt_eval_count,
+                completion_tokens=eval_count,
+                total_tokens=prompt_eval_count + eval_count,
+            ),
+        )
 ```
 
 ---
 
-## Registering Your Custom Provider
+## Recipe 2: Anthropic Claude 3.5 Sonnet Adapter
 
-To register your custom adapter with the gateway engine:
+Integrating Anthropic's Claude Messages API:
 
 ```python
-from aegis.main import app
-from my_adapters import OllamaProvider
+import time
+import httpx
+from aegis.providers.base import BaseProvider
+from aegis.core.models import (
+    ChatCompletionRequest,
+    ChatCompletionResponse,
+    ChatChoice,
+    ChatMessage,
+    UsageInfo,
+)
 
-# Instantiate adapter
-ollama = OllamaProvider(model="llama3:8b")
+class AnthropicProvider(BaseProvider):
+    def __init__(self, api_key: str):
+        super().__init__(name="anthropic")
+        self.api_key = api_key
+        self.client = httpx.AsyncClient(
+            headers={
+                "x-api-key": self.api_key,
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            timeout=30.0,
+        )
 
-# Register with Aegis Gateway engine
-app.state.gateway.register_provider(ollama)
+    async def generate_chat_completion(
+        self, request: ChatCompletionRequest
+    ) -> ChatCompletionResponse:
+        # Convert OpenAI messages to Anthropic format
+        messages = [
+            {"role": m.role, "content": m.content}
+            for m in request.messages
+            if m.role in ["user", "assistant"]
+        ]
+        
+        resp = await self.client.post(
+            "https://api.anthropic.com/v1/messages",
+            json={
+                "model": "claude-3-5-sonnet-20241022",
+                "max_tokens": request.max_tokens or 1024,
+                "messages": messages,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+        text = data["content"][0]["text"]
+        input_tokens = data["usage"]["input_tokens"]
+        output_tokens = data["usage"]["output_tokens"]
+
+        return ChatCompletionResponse(
+            id=data["id"],
+            created=int(time.time()),
+            model="claude-3-5-sonnet-20241022",
+            choices=[
+                ChatChoice(
+                    index=0,
+                    message=ChatMessage(role="assistant", content=text),
+                    finish_reason="stop",
+                )
+            ],
+            usage=UsageInfo(
+                prompt_tokens=input_tokens,
+                completion_tokens=output_tokens,
+                total_tokens=input_tokens + output_tokens,
+            ),
+        )
 ```
 
-Once registered, the custom provider automatically benefits from:
-* Automated three-state circuit breaking
-* Failover cascade routing
-* Semantic caching of its outputs
-* Real-time telemetry tracking on the `/dashboard`
+---
+
+## Registering Custom Providers into the Gateway Engine
+
+Register your custom provider into the gateway pipeline in `aegis/brain/gateway_engine.py`:
+
+```python
+from aegis.providers.gemini_provider import GeminiProvider
+from aegis.providers.openai_provider import OpenAIProvider
+from my_custom_providers import OllamaProvider, AnthropicProvider
+
+# Configure provider instances
+self.providers = {
+    "gemini": GeminiProvider(settings),
+    "openai": OpenAIProvider(settings),
+    "anthropic": AnthropicProvider(api_key=settings.anthropic_api_key),
+    "ollama": OllamaProvider(host="http://localhost:11434"),
+}
+
+# Define the ordered fallback cascade
+self.cascade = ["gemini", "anthropic", "openai", "ollama"]
+```
+
+The circuit breaker automatically wraps each new provider, monitoring health and handling seamless failovers without any additional configuration.

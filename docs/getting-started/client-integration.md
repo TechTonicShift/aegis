@@ -1,106 +1,121 @@
 # Client SDK Integration Guide
 
-Because Aegis implements the standard OpenAI REST specification, migrating your applications requires **zero code rewrites**—simply redirect the API base URL to your Aegis instance (`http://localhost:8000/v1`).
+Aegis AI Gateway is strictly wire-compatible with the official OpenAI Chat Completions REST API specification (`/v1/chat/completions`). 
+
+Any application, framework, or agent stack built for OpenAI can route through Aegis by simply updating the API base URL.
 
 ---
 
 ## 1. Official OpenAI Python SDK
 
-=== "OpenAI v1.0+"
+Install the official OpenAI package:
 
-    ```python
-    import os
-    from openai import OpenAI
+```bash
+pip install openai
+```
 
-    # Redirect client to Aegis Gateway
-    client = OpenAI(
-        base_url="http://localhost:8000/v1",
-        api_key=os.getenv("OPENAI_API_KEY", "dummy-key-handled-by-aegis")
-    )
+Configure `base_url` to point to your Aegis instance:
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": "You are a helpful software architect."},
-            {"role": "user", "content": "How do I configure Docker container networking?"}
-        ]
-    )
+```python
+from openai import OpenAI
 
-    print("Response:", response.choices[0].message.content)
-    ```
+# Initialize client pointing to Aegis gateway
+client = OpenAI(
+    base_url="http://localhost:8000/v1",
+    api_key="not-needed"  # Handled upstream by Aegis
+)
 
-=== "Async OpenAI Client"
+# Standard chat completion call
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "system", "content": "You are a DevOps assistant."},
+        {"role": "user", "content": "How do I configure bridge networking in Docker?"}
+    ],
+    temperature=0.7
+)
 
-    ```python
-    import asyncio
-    from openai import AsyncOpenAI
-
-    async def main():
-        client = AsyncOpenAI(
-            base_url="http://localhost:8000/v1",
-            api_key="dummy-key"
-        )
-        response = await client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": "Explain B-tree database indexing."}]
-        )
-        print(response.choices[0].message.content)
-
-    asyncio.run(main())
-    ```
+print(response.choices[0].message.content)
+```
 
 ---
 
-## 2. LangChain Integration
+## 2. LangChain & LangGraph Integration
+
+Aegis functions as a drop-in replacement for `ChatOpenAI` in LangChain pipelines:
 
 ```python
 from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
 
+# Configure ChatOpenAI with Aegis base_url
 llm = ChatOpenAI(
+    base_url="http://localhost:8000/v1",
+    api_key="not-needed",
     model="gpt-4o-mini",
-    openai_api_base="http://localhost:8000/v1",
-    openai_api_key="dummy-key-handled-by-aegis",
     temperature=0.0
 )
 
-# Semantic caching works transparently across all chains and agents
-result = llm.invoke("What are decorators in Python?")
-print(result.content)
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an expert software engineer."),
+    ("user", "{question}")
+])
+
+chain = prompt | llm
+
+# First invocation: Cache MISS
+result1 = chain.invoke({"question": "Explain Python decorators"})
+print(result1.content)
+
+# Second invocation with rephrase: Cache HIT (<1ms)!
+result2 = chain.invoke({"question": "How do decorators work in Python?"})
+print(result2.content)
 ```
 
 ---
 
 ## 3. LlamaIndex Integration
 
+Incorporate Aegis into your RAG retrieval and synthesis pipelines:
+
 ```python
 from llama_index.llms.openai import OpenAI
+from llama_index.core import Settings
 
-llm = OpenAI(
-    model="gpt-4o-mini",
+# Set Aegis as the default LLM
+Settings.llm = OpenAI(
     api_base="http://localhost:8000/v1",
-    api_key="dummy-key-handled-by-aegis"
+    api_key="not-needed",
+    model="gpt-4o-mini"
 )
 
-response = llm.complete("Compare REST versus GraphQL architecture.")
-print(response.text)
+# Any query engine or agent will now leverage Aegis semantic caching automatically
 ```
 
 ---
 
-## 4. Node.js & TypeScript (OpenAI SDK)
+## 4. TypeScript & Node.js (OpenAI SDK)
+
+Install the Node.js package:
+
+```bash
+npm install openai
+```
 
 ```typescript
 import OpenAI from "openai";
 
-const openai = new OpenAI({
+const client = new OpenAI({
   baseURL: "http://localhost:8000/v1",
-  apiKey: "dummy-key",
+  apiKey: "not-needed",
 });
 
 async function run() {
-  const completion = await openai.chat.completions.create({
+  const completion = await client.chat.completions.create({
     model: "gpt-4o-mini",
-    messages: [{ role: "user", content: "How do I reset my account password?" }],
+    messages: [
+      { role: "user", content: "How to configure Docker bridge networking?" }
+    ],
   });
 
   console.log(completion.choices[0].message.content);
@@ -111,24 +126,55 @@ run();
 
 ---
 
-## 5. Raw HTTP (cURL)
+## 5. Go (Official `sashabaranov/go-openai`)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	openai "github.com/sashabaranov/go-openai"
+)
+
+func main() {
+	config := openai.DefaultConfig("not-needed")
+	config.BaseURL = "http://localhost:8000/v1"
+
+	client := openai.NewClientWithConfig(config)
+	resp, err := client.CreateChatCompletion(
+		context.Background(),
+		openai.ChatCompletionRequest{
+			Model: "gpt-4o-mini",
+			Messages: []openai.ChatCompletionMessage{
+				{
+					Role:    openai.ChatMessageRoleUser,
+					Content: "Explain Python decorators with examples",
+				},
+			},
+		},
+	)
+
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(resp.Choices[0].Message.Content)
+}
+```
+
+---
+
+## 6. Raw cURL & HTTP Clients
 
 ```bash
 curl -X POST http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer aegis-sk-live-1234" \
   -d '{
     "model": "gpt-4o-mini",
     "messages": [
       {"role": "user", "content": "How do I reset my password?"}
     ]
   }' -i
-```
-
-Notice the response headers returned by Aegis:
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-X-Aegis-Cache: HIT
-X-Aegis-Provider: aegis_semantic_cache
-X-Aegis-Latency-Ms: 0.18
 ```

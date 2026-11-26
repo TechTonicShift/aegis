@@ -14,10 +14,30 @@
 
 [![Aegis Video Walkthrough](./assets/demo.gif)](https://github.com/TechTonicShift/aegis/raw/main/assets/aegis_explainer.mp4)
 
-> 📖 **[Read the Official Documentation & Architecture Guide](https://techtonicshift.github.io/aegis/)**  
+> 📖 **[Read the Official Documentation & Architecture Guide (techtonicshift.github.io/aegis)](https://techtonicshift.github.io/aegis/)**  
 > 🌐 **[Click here to open the Live Public Control Plane Dashboard](https://locks-cyber-circle-tank.trycloudflare.com/dashboard)**  
 > 🎙️ **[Click here to watch the full 54s technical walkthrough with voiceover](https://github.com/TechTonicShift/aegis/raw/main/assets/aegis_explainer.mp4)**  
 > *Narrated by Ava Neural: Explaining dense 3,072-dimensional vector caching, empirical benchmarks, and 20ms circuit breaker failovers.*
+
+---
+
+## Holistic Documentation Index
+
+Explore the deep technical documentation hosted live on **[GitHub Pages](https://techtonicshift.github.io/aegis/)**:
+
+| Documentation Section | Key Deep Dives & Topics Covered |
+| :--- | :--- |
+| [**Architecture Overview**](https://techtonicshift.github.io/aegis/architecture/overview/) | Deep module design, component topologies, and dual-tier embedder pipeline. |
+| [**Request Execution Lifecycle**](https://techtonicshift.github.io/aegis/architecture/request-lifecycle/) | Nanosecond phase breakdown, sequence diagrams, and header injection. |
+| [**Distributed Architecture & Scaling**](https://techtonicshift.github.io/aegis/architecture/distributed-scaling/) | Redis Vector Store (HNSW), Redlock stampede protection, and cluster scaling. |
+| [**Streaming & SSE Engine**](https://techtonicshift.github.io/aegis/architecture/streaming-sse/) | Server-Sent Events (`stream: true`), synthetic pacing, and background cache teeing. |
+| [**Mathematical Foundations**](https://techtonicshift.github.io/aegis/core-concepts/mathematical-foundations/) | Linear algebra proofs, unit hypersphere projection, and precision-recall curves. |
+| [**Security, Auth & Guardrails**](https://techtonicshift.github.io/aegis/core-concepts/security-guardrails/) | Virtual API keys, token bucket rate limiting, and regex PI/DLP redaction. |
+| [**Production Hardening & Ops**](https://techtonicshift.github.io/aegis/deployment/production-hardening/) | Memory capacity formulas, uvicorn concurrency, and graceful SIGTERM draining. |
+| [**Kubernetes Manifests & Helm**](https://techtonicshift.github.io/aegis/deployment/kubernetes/) | Multi-pod deployment, HPA autoscaling, Ingress TLS, and PodDisruptionBudgets. |
+| [**Prometheus & Grafana Monitoring**](https://techtonicshift.github.io/aegis/observability/prometheus-grafana/) | Metric exposition formats, alerting rules, and ready-to-import Grafana JSON. |
+| [**Enterprise Economic ROI**](https://techtonicshift.github.io/aegis/benchmarks/economic-roi/) | Dollar savings models, break-even analyses, and token reduction projections. |
+| [**Troubleshooting & FAQ**](https://techtonicshift.github.io/aegis/guides/troubleshooting-faq/) | 15+ operational answers, similarity threshold tuning, and failure recovery. |
 
 ---
 
